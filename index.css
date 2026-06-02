@@ -1,0 +1,51 @@
+@import url("style.css");
+/* =========================
+   SOCIAL MEDIA SECTION
+========================= */
+
+.social-media{
+    text-align:center;
+    padding:50px 20px;
+    margin-top:40px;
+}
+
+.social-media h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#5F227D;
+    letter-spacing:1px;
+}
+
+/* LINKS WRAPPER */
+.social-links{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+/* SOCIAL BUTTON STYLE */
+.social-links a{
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    font-size:14px;
+    color:#5F227D;
+    background:rgba(95,34,125,0.08);
+    border:1px solid rgba(95,34,125,0.25);
+    transition:0.3s ease;
+}
+
+/* HOVER EFFECT */
+.social-links a:hover{
+    background:#5F227D;
+    color:white;
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(95,34,125,0.3);
+}
+
+/* OPTIONAL: FOOTER SPACING FIX */
+footer{
+    margin-top:0;
+}

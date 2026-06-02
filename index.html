@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Personal Website</title>
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="top-header">
+<div class="logo-area">
+
+
+<div class="top-header">
+
+
+<div>
+<h1>Personal Website</h1>
+
+</div>
+</div>
+
+</div>
+
+<nav>
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li class="dropdown">
+<a href="#">Biodata</a>
+
+<ul class="submenu">
+<li><a href="personalinformation.html">Personal Information</a></li>
+<li><a href="hobbies.html">Hobbies</a></li>
+</ul>
+
+</li>
+
+<li><a href="experience.html">Experience</a></li>
+<li><a href="education.html">Education</a></li>
+<li><a href="family.html">Family</a></li>
+<li><a href="My Playlist.html">My Playlist</a></li>
+
+
+</ul>
+</nav>
+
+</header>
+
+<!-- RECTANGLE SLIDER -->
+<section class="hero">
+
+<div class="slider">
+
+    <div class="slide active" style="background-image:url('images/totoro.jpg');"></div>
+    <div class="slide" style="background-image:url('images/matcha.jpg');"></div>
+    
+    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+
+    <div class="hero-overlay">
+        <h2>Welcome To My Website</h2>
+        <p>Welcome to my personal website! This is where I share a little about myself, my interests, and the things I enjoy. Feel free to explore and get to know me better.</p>
+    </div>
+
+</div>
+
+</section>
+
+<div class="content-bg">
+
+
+
+<!-- SOCIAL MEDIA -->
+<section class="social-media">
+
+    <h3>Feel free to check out my socials too!</h3>
+
+    <div class="social-links">
+
+        <a href="https://www.instagram.com/avocadohe4d/" target="_blank">Instagram</a>
+        <a href="https://www.tiktok.com/en/" target="_blank">TikTok</a>
+        
+        
+
+    </div>
+
+</section>
+
+<footer>
+
+<p>Personal Website © 2026</p>
+
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index){
+
+    slides.forEach(slide => slide.classList.remove("active"));
+
+    if(index >= slides.length){
+        currentSlide = 0;
+    }
+    else if(index < 0){
+        currentSlide = slides.length - 1;
+    }
+    else{
+        currentSlide = index;
+    }
+
+    slides[currentSlide].classList.add("active");
+}
+
+function changeSlide(n){
+    showSlide(currentSlide + n);
+}
+
+</script>
+
+</body>
+</html>

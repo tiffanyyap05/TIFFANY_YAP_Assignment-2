@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Playlist</title>
+
+<link rel="stylesheet" href="my-playlist.css">
+
+</head>
+
+<body class="playlist-bg">
+
+
+<header>
+
+<div class="top-header">
+<div class="logo-area">
+
+
+<div class="top-header">
+
+
+<div>
+<h1>Personal Website</h1>
+
+</div>
+</div>
+
+</div>
+
+<nav>
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li class="dropdown">
+<a href="#">Biodata</a>
+
+<ul class="submenu">
+<li><a href="personalinformation.html">Personal Information</a></li>
+<li><a href="hobbies.html">Hobbies</a></li>
+</ul>
+
+</li>
+
+<li><a href="experience.html">Experience</a></li>
+<li><a href="education.html">Education</a></li>
+<li><a href="family.html">Family</a></li>
+<li><a href="My Playlist.html">My Playlist</a></li>
+
+
+</ul>
+</nav>
+
+</header>
+
+
+<!-- PLAYLIST PAGE -->
+<main>
+
+<div class="spotify-playlist">
+
+    <div class="playlist-header">
+
+        <img src="images/music1.jpg" alt="Playlist Cover" class="playlist-cover">
+
+        <div class="playlist-info">
+            <p>Public Playlist</p>
+            <h1>My Top Songs</h1>
+            <p>I enjoy listening to RNB and rap music, but I would like it as long as it sounds catchy 🎧</p>
+            
+        </div>
+
+    </div>
+
+    <div class="playlist-table">
+
+        <div class="track" data-audio="audio/song1.mp3">
+            <span class="track-number">1</span>
+            <img src="images/song1.jpg">
+            <div class="track-details">
+                <h4>Good grief</h4>
+                <p>The Neighbourhood</p>
+            </div>
+            <button class="play-btn">▶</button>
+        </div>
+
+        <div class="track" data-audio="audio/song2.mp3">
+            <span class="track-number">2</span>
+            <img src="images/song2.jpg">
+            <div class="track-details">
+                <h4>ESCORT</h4>
+                <p>Chase Atlantic</p>
+            </div>
+            <button class="play-btn">▶</button>
+        </div>
+
+        <div class="track" data-audio="audio/song3.mp3">
+            <span class="track-number">3</span>
+            <img src="images/song3.jpg">
+            <div class="track-details">
+                <h4>Birds of a feather</h4>
+                <p>Billie Eilish</p>
+            </div>
+            <button class="play-btn">▶</button>
+        </div>
+
+    
+
+    </div>
+
+    <a class="spotify-link"
+       href="https://open.spotify.com/user/22vt4gehfdezxoleb7npvrdyy?si=0890d747448f411d"
+       target="_blank">
+       Open My Spotify
+    </a>
+
+</div>
+
+</main>
+<footer>
+
+<p>Personal Website © 2026</p>
+
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+// MUSIC CIRCLES
+const circles = document.querySelectorAll(".music-circle");
+
+circles.forEach(circle => {
+    let audio = new Audio(circle.dataset.audio);
+    let playing = false;
+
+    circle.addEventListener("click", () => {
+        if (!playing) {
+            audio.play();
+            circle.classList.add("playing");
+        } else {
+            audio.pause();
+            circle.classList.remove("playing");
+        }
+        playing = !playing;
+    });
+});
+</script>
+
+<script>
+
+let currentAudio = null;
+
+document.querySelectorAll(".track").forEach(track => {
+
+    const btn = track.querySelector(".play-btn");
+    const audio = new Audio(track.dataset.audio);
+
+    btn.addEventListener("click", () => {
+
+        if(currentAudio && currentAudio !== audio){
+            currentAudio.pause();
+            document.querySelectorAll(".play-btn")
+                .forEach(b => b.textContent = "▶");
+        }
+
+        if(audio.paused){
+            audio.play();
+            btn.textContent = "❚❚";
+            currentAudio = audio;
+        }
+        else{
+            audio.pause();
+            btn.textContent = "▶";
+        }
+
+    });
+
+});
+
+</script>
+
+<script>
+  window.onload = function() {
+    alert("Click the play button to play your music!");
+  };
+</script>
+
+</body>
+</html>
